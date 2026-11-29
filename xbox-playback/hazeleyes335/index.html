@@ -125,8 +125,8 @@ dialog{--detail-inset-top:max(16px,env(safe-area-inset-top,0px));--detail-inset-
   <summary><h3>Controls</h3></summary>
   <div class="history-controls">
     <label>Year<select id="history-year-select"><option value="all" selected>All</option></select></label>
-    <label>Measure<select id="history-metric"><option value="titles">Titles played</option><option value="score" selected>Gamerscore earned</option><option value="achievements" title="Achievements unlocked">Achievements</option></select></label>
-    <label>Highlight game by<select id="history-highlight"><option value="score">Gamerscore</option><option value="achievements" selected>Achievements</option></select></label>
+    <label>Measure<select id="history-metric"><option value="titles">Titles played</option><option value="score" selected>Score earned</option><option value="achievements" title="Achievements unlocked">Achievements</option></select></label>
+    <label>Highlight game by<select id="history-highlight"><option value="score">Score</option><option value="achievements" selected>Achievements</option></select></label>
     <label id="history-source-scope" hidden>Source<select id="history-source"><option value="all" selected>All</option><option value="xbox">Xbox</option><option value="steam">Steam</option></select></label>
     <label id="history-participation-scope" hidden title="Watching uses account activity context, not attendance dates or earned credit">Participation<select id="history-participation"><option value="played" selected>Played</option><option value="watched">Watched</option><option value="all">All</option></select></label>
   </div>
@@ -154,7 +154,7 @@ dialog{--detail-inset-top:max(16px,env(safe-area-inset-top,0px));--detail-inset-
   <label title="First achievement unlock year, falling back to last played">Played year<select id="played-year"><option value="">All played years</option></select></label>
   <label>Completed<select id="story-status"><option value="">All</option><option value="beaten">Yes</option><option value="achieved">Achieved</option><option value="not-observed">No</option><option value="unknown">Unknown</option><option value="not-applicable">Not Applicable</option></select></label>
   <label title="Available includes a reported zero; more than an hour uses the displayed numeric duration">Playtime<select id="playtime-filter"><option value="">All</option><option value="available">Available</option><option value="unavailable">Unavailable</option><option value="over-hour">More than an hour</option></select></label>
-  <label title="Available includes a reported zero; 100% uses achievement completion, not Gamerscore">Achievements<select id="achievements-filter"><option value="">All</option><option value="available">Available</option><option value="unavailable">Unavailable</option><option value="complete">100%</option><option value="at-least-one">At least one</option></select></label>
+  <label title="Available includes a reported zero; 100% uses achievement completion, not Score">Achievements<select id="achievements-filter"><option value="">All</option><option value="available">Available</option><option value="unavailable">Unavailable</option><option value="complete">100%</option><option value="at-least-one">At least one</option></select></label>
   <label title="Complete requires a matched Store edition, cover image and release date. Incomplete is missing any of these; critics and completion are separate.">Release metadata<select id="release-details"><option value="">All</option><option value="complete">Complete</option><option value="incomplete">Incomplete</option></select></label>
   <button class="button" id="reset">Reset</button>
 </section>
@@ -162,12 +162,12 @@ dialog{--detail-inset-top:max(16px,env(safe-area-inset-top,0px));--detail-inset-
   <div class="library">
     <div class="mobile-sort">
       <label for="sort-field">Sort by<select id="sort-field">
-        <option value="rank">Rank</option><option value="name">Title</option><option value="release">Release date</option><option value="minutes" selected>Playtime</option><option value="score">Gamerscore</option><option value="scorePercentage">Gamerscore %</option><option value="percentage">Achievements %</option><option value="firstUnlock">First unlock</option><option value="lastPlayed">Last played</option><option value="activitySpan">Activity span</option><option value="unlockDays">Unlock days</option>
+        <option value="rank">Rank</option><option value="name">Title</option><option value="release">Release date</option><option value="minutes" selected>Playtime</option><option value="score">Score</option><option value="scorePercentage">Score %</option><option value="percentage">Achievements %</option><option value="firstUnlock">First unlock</option><option value="lastPlayed">Last played</option><option value="activitySpan">Activity span</option><option value="unlockDays">Unlock days</option>
       </select></label>
       <button class="button" id="sort-direction" aria-label="Sorted descending; reverse to ascending"><span class="sort-arrow" data-direction="descending" aria-hidden="true"></span></button>
     </div>
     <table id="library" aria-labelledby="library-heading">
-      <thead><tr><th scope="col" class="rank"><button data-sort="rank">Rank <span class="sort-arrow" aria-hidden="true"></span></button></th><th scope="col" class="title-column"><button data-sort="name">Title <span class="sort-arrow" aria-hidden="true"></span></button></th><th scope="col"><button data-sort="release">Release date <span class="sort-arrow" aria-hidden="true"></span></button></th><th scope="col"><button data-sort="minutes">Playtime <span class="sort-arrow" aria-hidden="true"></span></button></th><th scope="col"><div class="score-heading"><button data-sort="score">Gamerscore <span class="sort-arrow" aria-hidden="true"></span></button><button data-sort="scorePercentage" aria-label="Sort by Gamerscore percentage">% <span class="sort-arrow" aria-hidden="true"></span></button></div></th><th scope="col"><button data-sort="percentage">Achievements % <span class="sort-arrow" aria-hidden="true"></span></button></th><th scope="col"><button data-sort="firstUnlock">First unlock <span class="sort-arrow" aria-hidden="true"></span></button></th><th scope="col"><button data-sort="lastPlayed">Last played <span class="sort-arrow" aria-hidden="true"></span></button></th><th scope="col"><button data-sort="activitySpan">Activity span <span class="sort-arrow" aria-hidden="true"></span></button></th><th scope="col"><button data-sort="unlockDays">Unlock days <span class="sort-arrow" aria-hidden="true"></span></button></th></tr></thead>
+      <thead><tr><th scope="col" class="rank"><button data-sort="rank">Rank <span class="sort-arrow" aria-hidden="true"></span></button></th><th scope="col" class="title-column"><button data-sort="name">Title <span class="sort-arrow" aria-hidden="true"></span></button></th><th scope="col"><button data-sort="release">Release date <span class="sort-arrow" aria-hidden="true"></span></button></th><th scope="col"><button data-sort="minutes">Playtime <span class="sort-arrow" aria-hidden="true"></span></button></th><th scope="col"><div class="score-heading"><button data-sort="score">Score <span class="sort-arrow" aria-hidden="true"></span></button></div></th><th scope="col"><button data-sort="percentage">Achievements % <span class="sort-arrow" aria-hidden="true"></span></button></th><th scope="col"><button data-sort="firstUnlock">First unlock <span class="sort-arrow" aria-hidden="true"></span></button></th><th scope="col"><button data-sort="lastPlayed">Last played <span class="sort-arrow" aria-hidden="true"></span></button></th><th scope="col"><button data-sort="activitySpan">Activity span <span class="sort-arrow" aria-hidden="true"></span></button></th><th scope="col"><button data-sort="unlockDays">Unlock days <span class="sort-arrow" aria-hidden="true"></span></button></th></tr></thead>
       <tbody id="rows"></tbody>
     </table>
     <div class="table-footer"><span id="range"></span><div class="paging"><button class="button" id="previous">Previous</button><span id="page-number"></span><button class="button" id="next">Next</button></div></div>
@@ -400,15 +400,15 @@ const methods = {
 const methodKeys = {"Rank":"rank","First unlock":"firstUnlock","Activity span":"activitySpan","Unlock days":"unlockDays","Timeline":"timeline","Completed":"story","Critics":"critics"};
 function metricHelp(title,label) {
   if(label==="Critics") return criticHelp(title);
-  if(label==="Gamerscore" && sourceOf(title)!=="steam") return "Gamerscore earned / possible.";
+  if(label==="Score" && sourceOf(title)!=="steam") return "Score earned / possible.";
   if(label==="Playtime" && !title.nintendo) return "";
   return methods[methodKeys[label]]||"";
 }
 if(interwoven) {
-  methods.score="Xbox reported Gamerscore; Steam achievement completion scaled to 1,000.";
+  methods.score="Xbox reported Score; Steam achievement completion scaled to 1,000.";
   methods.points=methods.score;
-  methods.scorePercentage="Xbox Gamerscore completion or Steam achievement completion.";
-  methodKeys.Gamerscore="score";
+  methods.scorePercentage="Xbox Score completion or Steam achievement completion.";
+  methodKeys.Score="score";
 }
 if(hasNintendo) {
   methods.playtime="+ means at least this many hours. Measurement and allocation explanations are in title details.";
@@ -454,10 +454,10 @@ function storyDetails(title) {
 }
 const historyMeasures = {
   titles:{label:"Titles played"},
-  score:{label:"Gamerscore earned"},
+  score:{label:"Score earned"},
   achievements:{label:"Achievements unlocked"}
 };
-if(interwoven) historyMeasures.points={label:"Gamerscore earned"};
+if(interwoven) historyMeasures.points={label:"Score earned"};
 let historyMetric=interwoven?"achievements":"score", historyHighlight="achievements", historyYear=null;
 let historyMode="all",historyMonth=0,historyAnnualScroll=0;
 const historyMonths=JSON.parse(document.getElementById("history-month-data").textContent);
@@ -517,19 +517,19 @@ function annualHighlight(row,key) {
 function annualTotals(row) {
   if(row.month!==undefined) {
     if(row.future) return `${row.period}: after the saved source snapshot; not plotted as zero`;
-    if(historySourceScope==="nintendo") return `${row.period}: ${integer.format(row.titles)} titles observed from exclusive calendar-day endpoints; achievements and Gamerscore unavailable${row.partial?"; partial through saved source snapshot":""}`;
+    if(historySourceScope==="nintendo") return `${row.period}: ${integer.format(row.titles)} titles observed from exclusive calendar-day endpoints; achievements and Score unavailable${row.partial?"; partial through saved source snapshot":""}`;
     const unavailable=(row.missingRewards||0)+(row.missingPoints||0);
-    return `${row.period}: ${integer.format(row.titles)} titles observed, ${fmt.format(interwoven?row.points:row.score)} known Gamerscore earned, ${integer.format(row.achievements)} achievements unlocked${unavailable?`; ${integer.format(unavailable)} rewards unavailable`:""}${row.partial?"; partial through saved source snapshots":""}${historySourceScope==="nintendo"?"; achievements and Gamerscore unavailable":""}`;
+    return `${row.period}: ${integer.format(row.titles)} titles observed, ${fmt.format(interwoven?row.points:row.score)} known Score earned, ${integer.format(row.achievements)} achievements unlocked${unavailable?`; ${integer.format(unavailable)} rewards unavailable`:""}${row.partial?"; partial through saved source snapshots":""}${historySourceScope==="nintendo"?"; achievements and Score unavailable":""}`;
   }
   const contexts=row.games.filter(entry=>entry.contextOnly);
   const contextNote=contexts.length?`; ${contexts.some(entry=>entry.participation==="watched")?"account activity; watching dates unknown":"account activity; personal dates unknown"}`:"";
   if($("history-participation").value==="watched") return `${row.year}: ${row.titles} watching annotations; account activity; watching dates unknown; no earned credit`;
-  if(historySourceScope==="nintendo") return `${row.year}: ${integer.format(row.titles)} titles observed; achievements and Gamerscore unavailable`;
+  if(historySourceScope==="nintendo") return `${row.year}: ${integer.format(row.titles)} titles observed; achievements and Score unavailable`;
   if(interwoven) {
     const unavailable=row.missingRewards+(row.missingPoints||0);
-    return `${row.year}: ${integer.format(row.titles)} titles observed, ${fmt.format(row.points)} known Gamerscore earned, ${integer.format(row.achievements)} achievements unlocked${unavailable?`; ${integer.format(unavailable)} rewards unavailable`:""}${historySourceScope!=="xbox"?"; Steam completion scaled to 1,000":""}${contextNote}`;
+    return `${row.year}: ${integer.format(row.titles)} titles observed, ${fmt.format(row.points)} known Score earned, ${integer.format(row.achievements)} achievements unlocked${unavailable?`; ${integer.format(unavailable)} rewards unavailable`:""}${historySourceScope!=="xbox"?"; Steam completion scaled to 1,000":""}${contextNote}`;
   }
-  return `${row.year}: ${integer.format(row.titles)} titles observed, ${integer.format(row.score)} known Gamerscore earned, ${integer.format(row.achievements)} achievements unlocked${row.missingRewards?`; ${integer.format(row.missingRewards)} rewards unavailable`:""}${contextNote}`;
+  return `${row.year}: ${integer.format(row.titles)} titles observed, ${integer.format(row.score)} known Score earned, ${integer.format(row.achievements)} achievements unlocked${row.missingRewards?`; ${integer.format(row.missingRewards)} rewards unavailable`:""}${contextNote}`;
 }
 function historyGeometry(rows) {
   const compact=typeof window!=="undefined" && window.matchMedia("(max-width:700px)").matches;
@@ -576,7 +576,7 @@ function historyMarkup(rows) {
     const period=row.month===undefined?"year":"month";
     const criterion=historyHighlight==="critics"
       ?`highest saved critic rating among games represented that ${period}: ${criticLabel(criticValue(title))}/100, ${criticProviderLabel(criticSelection(title).provider)}; observed ${date(criticSelection(title).observation.checked)}; ${criticSelection(title).observation.channel||""}; not a historical-year score`
-      :historyHighlight==="titles"?`first title alphabetically with recorded activity that ${period}`:`${fmt.format(entry[historyHighlight])} ${["score","points"].includes(historyHighlight)?"known Gamerscore":"achievements"} that ${period}`;
+      :historyHighlight==="titles"?`first title alphabetically with recorded activity that ${period}`:`${fmt.format(entry[historyHighlight])} ${["score","points"].includes(historyHighlight)?"known Score":"achievements"} that ${period}`;
     const label=`${row.period||row.year}: ${title.name}; ${criterion}${entry.contextOnly?`; ${entry.activityBasis}`:""}`;
     return `<button class="history-cover-button" style="left:${x(index)-(historyMode==="year"?32:44)}px;top:${y(row[historyMetric])-(historyMode==="year"?145:170)}px" data-title="${esc(title.id)}" title="${esc(label)}" aria-label="${esc(label)}">${cover(title,"history-cover")}${historyHighlight==="critics"?`<span class="history-critic-score" aria-hidden="true">${criticLabel(criticValue(title))}</span>`:""}</button>`;
   }).join("");
@@ -629,7 +629,7 @@ function renderHistory() {
     return;
   }
   if(historySourceScope==="nintendo" && historyMetric!=="titles") {
-    if(historyMode==="year") $("history-period-status").textContent="Achievements and Gamerscore are unavailable for Nintendo.";
+    if(historyMode==="year") $("history-period-status").textContent="Achievements and Score are unavailable for Nintendo.";
     $("history-chart").innerHTML='<p class="empty">Achievements unavailable. Select Titles played.</p>';
     return;
   }
@@ -753,7 +753,7 @@ function approximationDetails(title) {
     notes.push("The source reports only a brief, unquantified duration. No numeric hours or zero are inferred.");
   }
   if(title.completionDerived) notes.push("Approximate achievement completion uses earned records / retrieved definitions because no usable service denominator was available; it is not story completion.");
-  return notes.length?`<section class="detail-section"><h3>Measurement notes</h3>${notes.map(note=>`<p class="details-source">${esc(note)}</p>`).join("")}</section>`:"";
+  return notes.length?`<details class="sources"><summary>Measurement notes</summary>${notes.map(note=>`<p>${esc(note)}</p>`).join("")}</details>`:"";
 }
 function dateYear(value) {
   return value ? String(new Date(value).getUTCFullYear()) : "unavailable";
@@ -947,7 +947,7 @@ function achievementActivity(title) {
   return {groups,undated,awards};
 }
 function activityReward(entry) {
-  if(!entry.knownRewards) return "Gamerscore unavailable";
+  if(!entry.knownRewards) return "Score unavailable";
   return `${integer.format(entry.score)} ${entry.missingRewards?"known G":"G"}${entry.missingRewards?` / ${integer.format(entry.missingRewards)} ${entry.missingRewards===1?"reward":"rewards"} unavailable`:""}`;
 }
 function achievementActivityDetails(title) {
@@ -1063,7 +1063,7 @@ function achievementRows(achievements,filter="all",showScore=!achievements.some(
     const state=achievementEarned(row)?"unlocked":achievementLocked(row)?"locked":"state unknown";
     const endingLabel=`Completion achievement: ${state}${row.revoked==="True"?"; revoked":""}`;
     const classes=[achievementEarned(row)?"achievement-unlocked":"",ending?"achievement-ending":""].filter(Boolean).join(" ");
-    return `<tr data-achievement-number="${number}"${classes?` class="${classes}"`:""}${ending?` title="${esc(endingLabel)}"`:""}><td class="numeric achievement-number" aria-label="Number ${number}">${number}</td><td class="achievement-earned">${achievementState(row)}</td><td class="achievement-name">${ending?`<span class="visually-hidden">${esc(endingLabel)}. </span>`:""}<strong>${esc(row.name)}</strong><p>${esc(row.description)}</p></td>${showScore?`<td class="numeric achievement-score" data-label="Gamerscore" aria-label="Gamerscore: ${esc(row.score)}">${esc(row.score)}</td>`:""}<td class="date${unlockDate?"":" achievement-undated"}" data-label="Unlocked" title="${esc(achievementDateTime(row))}">${esc(date(unlockDate))}</td></tr>`;
+    return `<tr data-achievement-number="${number}"${classes?` class="${classes}"`:""}${ending?` title="${esc(endingLabel)}"`:""}><td class="numeric achievement-number" aria-label="Number ${number}">${number}</td><td class="achievement-earned">${achievementState(row)}</td><td class="achievement-name">${ending?`<span class="visually-hidden">${esc(endingLabel)}. </span>`:""}<strong>${esc(row.name)}</strong><p>${esc(row.description)}</p></td>${showScore?`<td class="numeric achievement-score" data-label="Score" aria-label="Score: ${esc(row.score)}">${esc(row.score)}</td>`:""}<td class="date${unlockDate?"":" achievement-undated"}" data-label="Unlocked" title="${esc(achievementDateTime(row))}">${esc(date(unlockDate))}</td></tr>`;
   }).join("") || `<tr><td colspan="${showScore?5:4}" class="empty">${filter==="all"?"No achievement records available.":"No achievements match this filter."}</td></tr>`;
 }
 function filterAchievementView(filter,activityDay="") {
@@ -1145,7 +1145,7 @@ function selectGroup(identifier,context="list") {
     <section class="group-overview">
       <p>Rank: ${missing(bestChildRank(group))?"Unranked":bestChildRank(group)}</p>
       <p>Summed playtime, recorded unlock days and achievement sets may overlap: not unique sessions or unique date unions. Pending allocations and watch-only time are excluded; missing values are not zero-filled. Group activity span not defined.</p>
-      <p>Gamerscore: ${groupAwardProviders(group,"score").length>1?`Separate sets (${groupAwardProviders(group,"score").length})`:groupAwardProviders(group,"score").length?esc(valueLabel(groupAwardProviders(group,"score")[0],"score")):"Unavailable"}. Open a version for measurement notes and exact achievement evidence.</p>
+      <p>Score: ${groupAwardProviders(group,"score").length>1?`Separate sets (${groupAwardProviders(group,"score").length})`:groupAwardProviders(group,"score").length?esc(valueLabel(groupAwardProviders(group,"score")[0],"score")):"Unavailable"}. Open a version for measurement notes and exact achievement evidence.</p>
       ${completionProvenance(group)?`<p>${esc(completionProvenance(group))}. Not universal completion.</p>`:""}
     </section>
     ${groupRollupDetails(group)}
@@ -1162,6 +1162,24 @@ function returnToGroup() {
   visible=[detailGroup];
   selectGroup(detailGroup.id);
   visible=previous;
+}
+function participationDetails(title) {
+  const participation=title.participation;
+  if(!participation) return "";
+  const notes=[];
+  if(participation.watched) notes.push("Watching dates unknown.");
+  if(participation.policy==="ReviewedAllocation") notes.push("Estimated account-time share; personal awards unknown.");
+  if(participation.policy==="UnknownAllocation") notes.push("Time allocation pending.");
+  if(participation.incoming) notes.push("Incoming estimate not added; session overlap unresolved.");
+  if(participation.incomingContributions?.length) {
+    const policy=participation.policy==="NativeAccount"?"Not added; session overlap unresolved."
+      :participation.policy==="UnknownAllocation"?"Not combined; overlap unresolved.":"";
+    if(policy) notes.push(policy);
+    for(const row of participation.incomingContributions) {
+      notes.push(`${row.sourceAccount} / ${row.percent===null?"allocation unknown":`${row.percent}%`} / ${row.minutesEstimate===null?"time unavailable":playtime(row.minutesEstimate)}.`);
+    }
+  }
+  return notes.length?`<details class="sources"><summary>Attribution details</summary>${notes.map(note=>`<p>${esc(note)}</p>`).join("")}</details>`:"";
 }
 function selectTitle(identifier,fromGroup=false) {
   const title=titles.find(item=>item.id===identifier);
@@ -1181,7 +1199,7 @@ function selectTitle(identifier,fromGroup=false) {
   ]:[
     ["Rank",valueLabel(title,"rank")],
     ["Playtime",titlePlaytime(title)],
-    ...(sourceOf(title)==="steam"?[]:[["Gamerscore",missing(title.score)?"Unavailable":`${fmt.format(title.score)} / ${missing(title.maximum)?"?":integer.format(title.maximum)} G`]]),
+    ...(sourceOf(title)==="steam"?[]:[["Score",missing(title.score)?"Unavailable":`${fmt.format(title.score)} / ${missing(title.maximum)?"?":integer.format(title.maximum)} G`]]),
     ["Achievement completion",valueLabel(title,"percentage")],
     ["Completed",storyLabel(title)],
     ["First unlock",date(title.firstUnlock)],
@@ -1197,17 +1215,17 @@ function selectTitle(identifier,fromGroup=false) {
   $("detail-content").innerHTML=`
     ${fromGroup && detailGroup?`<button type="button" class="button group-back" data-return-group>Back to ${esc(detailGroup.name)} entries</button>`:""}
     ${catalogDetails(title)}
-    ${title.participation?`<p class="details-source" title="Account timestamps do not establish individual attendance or award ownership.">${title.participation.watched?"Watching annotation / watching dates unknown. ":""}${title.participation.policy==="ReviewedAllocation"?"Reviewed account-time estimate; personal award ownership unknown.":title.participation.policy==="UnknownAllocation"?"Participation recorded; time allocation pending.":""}${title.participation.incoming?" Native history retained; incoming account-time estimate not added (session overlap unresolved).":""}</p>`:""}
     <div class="detail-grid">${metrics.map(([label,value,checked])=>`<div class="detail-metric"${metricHelp(title,label)?` title="${esc(metricHelp(title,label))}"`:""}><small>${esc(label)}</small><strong>${esc(value)}</strong>${checked?`<small title="Saved observation date"><span aria-hidden="true">&#128197;</span> <time datetime="${esc(checked)}">${esc(date(checked))}</time></small>`:""}</div>`).join("")}</div>
+    ${participationDetails(title)}
     ${approximationDetails(title)}
     ${title.status==="Partial" && title.achievements.length?'<p class="partial">Some achievements are unavailable.</p>':""}
     ${storyDetails(title)}
-    ${title.accountContext?`<details class="sources"><summary>Source account context / not personal earned credit</summary><p>${esc(title.accountContext.label)}. Last account activity: ${esc(date(title.accountContext.lastPlayed))}.</p>${title.accountContext.achievements?`<table class="achievement-table"><thead><tr><th>#</th><th>Account unlocked</th><th>Achievement</th><th>Account Gamerscore</th><th>Account date</th></tr></thead><tbody>${achievementRows(title.accountContext.achievements)}</tbody></table>`:""}</details>`:""}
+    ${title.accountContext?`<details class="sources"><summary>Source account context / not personal earned credit</summary><p>${esc(title.accountContext.label)}. Last account activity: ${esc(date(title.accountContext.lastPlayed))}.</p>${title.accountContext.achievements?`<table class="achievement-table"><thead><tr><th>#</th><th>Account unlocked</th><th>Achievement</th><th>Account Score</th><th>Account date</th></tr></thead><tbody>${achievementRows(title.accountContext.achievements)}</tbody></table>`:""}</details>`:""}
     ${title.nintendo || !personallyPlayed(title)?"":!title.achievements.length?`<section class="detail-section"><h3>Achievements</h3><p class="muted">${title.participation?"Personal achievement ownership unavailable.":"Achievement data unavailable."}</p></section>`:`<section class="detail-section"><h3>Achievements <span class="muted">/ ${integer.format(title.achievements.length)}</span></h3>
       ${achievementActivityDetails(title)}
       <p id="activity-selection" class="activity-selection" role="status" aria-live="polite" tabindex="-1"></p>
       <div class="achievement-filters" role="group" aria-label="Filter achievements">${[["all","All"],["achieved","Achieved"],["locked","Locked"]].map(([key,label])=>`<button type="button" data-achievement-filter="${key}" aria-controls="achievement-rows" aria-pressed="${key==="all"}">${label}</button>`).join("")}</div>
-      <table class="achievement-table" data-source="${sourceOf(title)}" data-achievement-title="${esc(title.id)}" data-filter="all" data-sort="number" data-ascending="true"><thead><tr>${achievementSortHeading("number","#","number-column")}<th scope="col" class="earned-column">Unlocked</th><th scope="col">Achievement</th>${sourceOf(title)==="steam"?"":achievementSortHeading("score","Gamerscore","score-column")}${achievementSortHeading("date","Unlock date","unlock-column")}</tr></thead><tbody id="achievement-rows">${achievementRows(title.achievements,"all",sourceOf(title)!=="steam",title)}</tbody></table></section>`}`;
+      <table class="achievement-table" data-source="${sourceOf(title)}" data-achievement-title="${esc(title.id)}" data-filter="all" data-sort="number" data-ascending="true"><thead><tr>${achievementSortHeading("number","#","number-column")}<th scope="col" class="earned-column">Unlocked</th><th scope="col">Achievement</th>${sourceOf(title)==="steam"?"":achievementSortHeading("score","Score","score-column")}${achievementSortHeading("date","Unlock date","unlock-column")}</tr></thead><tbody id="achievement-rows">${achievementRows(title.achievements,"all",sourceOf(title)!=="steam",title)}</tbody></table></section>`}`;
   syncDetailViewport();
   if(!$("detail").open) $("detail").showModal();
   $("detail").scrollTop=0;
@@ -1241,7 +1259,7 @@ function titleRow(title,portrait,child=false) {
 }
 function awardField(title,key) {
   return key==="score"
-    ? ["Gamerscore",title.nintendo?"Not applicable":missing(scoreValue(title))?"Unavailable":sourceOf(title)==="steam"?fmt.format(scoreValue(title)):integer.format(scoreValue(title)),missing(scoreValue(title))?"unavailable":"numeric",progressBar(scorePercent(title),scoreValue(title),scoreMaximum(title),false,sourceOf(title)==="steam"?"Achievement completion scaled to 1,000.":"")]
+    ? ["Score",title.nintendo?"Not applicable":missing(scoreValue(title))?"Unavailable":sourceOf(title)==="steam"?fmt.format(scoreValue(title)):integer.format(scoreValue(title)),missing(scoreValue(title))?"unavailable":"numeric",progressBar(scorePercent(title),scoreValue(title),scoreMaximum(title),false,sourceOf(title)==="steam"?"Achievement completion scaled to 1,000.":"")]
     : ["Achievements",missing(title.earned)?"Unavailable":integer.format(title.earned),missing(title.earned)?"unavailable":"numeric",missing(title.earned)?"":progressBar(title.percentage,title.earned,title.total,title.completionDerived)];
 }
 function titleCell(title,[label,value,className,bar=""],portrait) {
@@ -1255,7 +1273,7 @@ function groupAwardCell(group,key,portrait) {
   }
   const providers=groupAwardProviders(group,key);
   if(providers.length===1) return titleCell(providers[0],awardField(providers[0],key),portrait);
-  const label=key==="score"?"Gamerscore":"Achievements";
+  const label=key==="score"?"Score":"Achievements";
   return titleCell({},[label,providers.length?`Separate sets (${providers.length})`:"Unavailable",providers.length?"group-breakdown":"unavailable"],portrait);
 }
 function groupRow(group,portrait) {
@@ -1394,9 +1412,9 @@ function initializeProfilePicture() {
 function initialize() {
   document.addEventListener("load",event=>artworkLoaded(event.target),true);
   document.addEventListener("error",event=>artworkFailed(event.target),true);
-  $("account").textContent=archive.gamertag;
+  $("account").textContent=archive.displayGamertag || archive.gamertag;
   initializeProfilePicture();
-  document.title=`${archive.gamertag} / ${interwoven?"Gaming":"Xbox"} history`;
+  document.title=`${archive.displayGamertag || archive.gamertag} / ${interwoven?"Gaming":"Xbox"} history`;
   renderStats();
   if(hasCritics) {
     document.querySelector("#library .title-column").insertAdjacentHTML("afterend",
@@ -1428,7 +1446,7 @@ function initialize() {
     for(const id of ["history-metric","history-highlight"]) {
       const option=$(id).querySelector('option[value="score"]');
       option.value="points";
-      option.textContent="Gamerscore";
+      option.textContent="Score";
     }
     $("source").addEventListener("change",()=>{
       sourceScope=$("source").value;
@@ -1586,9 +1604,9 @@ function renderStats() {
   const scaled=scoped.some(title=>sourceOf(title)==="steam" && !missing(scoreValue(title)));
   const unlocks=scoped.map(title=>!missing(title.earned)?title.earned:title.achievements.some(achievementEarned)?title.achievements.filter(achievementEarned).length:null).filter(value=>!missing(value));
   const cards=[
-    ["Titles",integer.format(scoped.length),"Source entries"],
+    ["Titles",integer.format(scoped.length),""],
     ["Playtime",timed.length?playtime(minutes):"Unavailable",timeNote],
-    ["Gamerscore",scores.length?(scaled?fmt:integer).format(scores.reduce((sum,value)=>sum+value,0)):"Unavailable","",scaled?"Steam achievement completion scaled to 1,000.":""],
+    ["Score",scores.length?(scaled?fmt:integer).format(scores.reduce((sum,value)=>sum+value,0)):"Unavailable","",scaled?"Steam achievement completion scaled to 1,000.":""],
     ["Unlocks",unlocks.length?integer.format(unlocks.reduce((sum,value)=>sum+value,0)):"Unavailable",""]
   ];
   $("stats").innerHTML=cards.map(([label,value,note,help])=>`<div class="stat"${help?` title="${esc(help)}"`:""}><div class="stat-label">${label}</div><div class="stat-value">${value}</div>${note?`<small>${esc(note)}</small>`:""}</div>`).join("");
