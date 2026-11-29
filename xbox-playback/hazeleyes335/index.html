@@ -290,14 +290,15 @@ function groupRollup(group,key) {
     ? values.reduce((a,b)=>(key==="lastPlayed"?Date.parse(a)>Date.parse(b):Date.parse(a)<Date.parse(b))?a:b)
     : values.reduce((sum,item)=>sum+item,0);
   return {value,available:values.length,total:group.matching.length,
-    estimated:key==="minutes" && measured.some(({title})=>title.nintendo?.durationKind==="shared-estimate" || title.participation?.policy==="ReviewedAllocation"),
+    incomplete:key==="minutes" && measured.some(({title})=>title.participation?.timeIncomplete),
+    estimated:key==="minutes" && measured.some(({title})=>title.nintendo?.durationKind==="shared-estimate" || title.participation?.policy==="ReviewedAllocation" || title.participation?.additiveAccountTime),
     lowerBound:key==="minutes" && measured.some(({title})=>title.nintendo?.durationKind==="exclusive-lower-bound")};
 }
 function groupValueLabel(group,key) {
   const result=groupRollup(group,key),value=result.value;
   if(missing(value)) return "Unavailable";
   if(dateKey(key)) return date(value);
-  if(key==="minutes") return `${fmt.format(value/60)}${result.lowerBound && !result.estimated?"+":""} h`;
+  if(key==="minutes") return `${fmt.format(value/60)}${result.lowerBound && !result.estimated?"+":""} h${result.incomplete?" (known subtotal)":""}`;
   if(key==="activitySpan") return duration(value);
   return integer.format(value);
 }
@@ -726,6 +727,7 @@ function playtime(minutes) {
   return `${fmt.format(minutes/60)} h`;
 }
 function titlePlaytime(title) {
+  if(title.participation?.timeIncomplete && !missing(title.minutes)) return `${playtime(title.minutes)} (known subtotal)`;
   if(title.participation && !personallyPlayed(title)) return "0 h / Watching";
   if(title.participation?.policy==="UnknownAllocation") return "Unknown / Pending allocation";
   if(title.participation?.policy==="ReviewedAllocation") return missing(title.minutes)?"Unknown":playtime(title.minutes);
@@ -744,6 +746,8 @@ function approximationDetails(title) {
       notes.push("Estimated personal allocation of a shared, rounded account-time observation; not measured individual playtime. Displayed hours are rounded.");
     } else if(title.nintendo) {
       notes.push("Lower-bound playtime: + means at least the displayed hours from Nintendo's rounded activity observation, not exact minutes.");
+    } else if(title.participation?.additiveAccountTime) {
+      notes.push("Personal time combines saved account minutes and reviewed additional-account shares. Allocated shares are estimates; native award and date measurements remain separate.");
     } else if(title.participation?.policy==="ReviewedAllocation") {
       notes.push("Estimated personal share of reported account time, not measured individual playtime. Displayed hours are rounded; saved minutes are unchanged.");
     } else {
@@ -772,7 +776,7 @@ function progressBar(percentage,earned,total,derived=false,note="") {
   return `<div class="progress" title="${esc(label)}" role="progressbar" aria-label="${esc(label)}" aria-valuenow="${percentage}" aria-valuemin="0" aria-valuemax="100"><span style="width:${Math.max(0,Math.min(100,percentage))}%"></span></div>`;
 }
 function valueLabel(title,key=sortKey) {
-  if(key==="minutes" && title.nintendo) return titlePlaytime(title);
+  if(key==="minutes" && (title.nintendo || title.participation?.additiveAccountTime)) return titlePlaytime(title);
   if(title.nintendo && ["score","scorePercentage"].includes(key)) return "Not applicable";
   const value=metricValue(title,key);
   if(missing(value)) return "Unavailable";
@@ -1126,6 +1130,7 @@ function versionCard(title) {
     ? `${title.nintendo.durationKind==="shared-estimate"?"Shared-time estimate":title.nintendo.durationKind==="exclusive-lower-bound"?"Reported lower bound":"Captured activity"} · ${title.nintendo.review}`
     : title.participation?.policy==="UnknownAllocation"?"Time allocation pending"
     : title.participation?.policy==="ReviewedAllocation"?"Reviewed time estimate; personal awards unknown"
+    : title.participation?.additiveAccountTime?""
     : title.participation?.incoming?"Native history; incoming estimate not added":"";
   return `<li><button type="button" class="hero-card version-card" data-title="${esc(title.id)}" data-group-child aria-label="Open ${esc(identity)} details">
     ${cover(title,"hero-cover")}<span class="hero-name">${esc(title.name)}</span>
@@ -1170,13 +1175,22 @@ function participationDetails(title) {
   if(participation.watched) notes.push("Watching dates unknown.");
   if(participation.policy==="ReviewedAllocation") notes.push("Estimated account-time share; personal awards unknown.");
   if(participation.policy==="UnknownAllocation") notes.push("Time allocation pending.");
-  if(participation.incoming) notes.push("Incoming estimate not added; session overlap unresolved.");
+  if(participation.additiveAccountTime) {
+    notes.push("Known personal time includes reviewed additional play on other accounts; native awards and dates are unchanged.");
+    if(participation.policy==="NativeAccount") notes.push(`Native account time: ${playtime(participation.nativeMinutes)}.`);
+    if(participation.timeIncomplete) notes.push("Known subtotal only; one or more account-time components are unavailable, not zero.");
+  }
+  if(participation.incoming && !participation.additiveAccountTime) notes.push("Incoming estimate not added; session overlap unresolved.");
+  if(participation.incoming && participation.additiveAccountTime) {
+    const row=participation.incoming;
+    notes.push(`${row.sourceAccount} / ${row.percent===null?"allocation unknown":`${row.percent}%`} / ${playtime(row.minutesEstimate)} / ${row.policy}.`);
+  }
   if(participation.incomingContributions?.length) {
-    const policy=participation.policy==="NativeAccount"?"Not added; session overlap unresolved."
+    const policy=participation.additiveAccountTime?"":participation.policy==="NativeAccount"?"Not added; session overlap unresolved."
       :participation.policy==="UnknownAllocation"?"Not combined; overlap unresolved.":"";
     if(policy) notes.push(policy);
     for(const row of participation.incomingContributions) {
-      notes.push(`${row.sourceAccount} / ${row.percent===null?"allocation unknown":`${row.percent}%`} / ${row.minutesEstimate===null?"time unavailable":playtime(row.minutesEstimate)}.`);
+      notes.push(`${row.sourceAccount} / ${row.percent===null?"allocation unknown":`${row.percent}%`} / ${row.minutesEstimate===null?"time unavailable":playtime(row.minutesEstimate)}${participation.additiveAccountTime?` / ${row.policy}`:""}.`);
     }
   }
   return notes.length?`<details class="sources"><summary>Attribution details</summary>${notes.map(note=>`<p>${esc(note)}</p>`).join("")}</details>`:"";
@@ -1599,7 +1613,7 @@ function initialize() {
 function renderStats() {
   const scoped=sourceTitles().filter(personallyPlayed),timed=scoped.filter(title=>!missing(metricValue(title,"minutes")));
   const minutes=timed.reduce((sum,title)=>sum+metricValue(title,"minutes"),0);
-  const timeNote=`${integer.format(timed.length)} titles reporting`;
+  const timeNote=`${integer.format(timed.length)} titles reporting${timed.some(title=>title.participation?.timeIncomplete)?"; includes partial account-time subtotals":""}`;
   const scores=scoped.map(scoreValue).filter(value=>!missing(value));
   const scaled=scoped.some(title=>sourceOf(title)==="steam" && !missing(scoreValue(title)));
   const unlocks=scoped.map(title=>!missing(title.earned)?title.earned:title.achievements.some(achievementEarned)?title.achievements.filter(achievementEarned).length:null).filter(value=>!missing(value));
