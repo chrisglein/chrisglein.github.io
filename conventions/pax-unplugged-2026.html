@@ -22,7 +22,7 @@
     .topbar { border-bottom:1px solid var(--line); background:#0b1019f0; position:sticky; top:0; z-index:5; backdrop-filter:blur(16px); }
     .topbar .wrap { display:flex; align-items:center; justify-content:space-between; gap:16px; min-height:66px; }
     .brand { font-size:12px; font-weight:800; letter-spacing:2px; text-transform:uppercase; color:var(--ink); text-decoration:none; }
-    nav { display:flex; gap:22px; font-size:13px; }
+    nav { display:flex; flex-wrap:wrap; gap:4px 22px; font-size:13px; }
     nav a { color:var(--muted); text-decoration:none; }
     .eyebrow { font:700 11px/1.5 ui-monospace,Consolas,monospace; letter-spacing:2px; text-transform:uppercase; color:var(--mint); }
 
@@ -49,12 +49,8 @@
     .small { font-size:13px; }
     .notice { border-left:3px solid var(--gold); background:#ffd3940a; padding:18px 22px; color:var(--muted); font-size:14px; margin:24px 0; }
     .notice strong { color:var(--gold); }
-    .trip-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr)); gap:14px; margin-top:14px; }
-    .trip-grid .game { min-width:0; margin:0; }
-    .trip-grid .game-head { grid-template-columns:95px minmax(0,1fr); }
-    .trip-grid h3 { font-size:22px; }
-    .trip-grid .cover img { max-height:120px; }
-    .trip-research { margin-top:14px; }
+    .trip-research { display:grid; gap:14px; margin-top:14px; }
+    .trip-research > .game { min-width:0; margin:0; }
     .trip-completed,.trip-passed { border:1px solid var(--line); border-radius:14px; margin:12px 0; overflow:hidden; }
     .trip-completed > summary { color:var(--mint); }
     .trip-passed > summary { color:var(--gold); }
@@ -152,7 +148,7 @@
     #library td img { width:64px; height:76px; object-fit:contain; }
     .booth-gallery .table-photo img { height:clamp(225px,25vw,310px); }
     #booths .booth-gallery { align-items:start; padding:0; border-top:0; gap:12px; }
-    #booths .table-photo img { height:auto; border-radius:0; }
+    #booths .table-photo img { height:clamp(180px,22vw,260px); object-fit:contain; border-radius:0; background:var(--bg); }
     #booths .table-photo figcaption { display:none; }
     #booths .booth-story h3 { margin:10px 14px 0; }
     #booths .booth-story p { margin:5px 14px 10px; }
@@ -179,6 +175,7 @@
     .research { padding:25px 30px 30px; }
     .research-grid { display:grid; grid-template-columns:1fr 1fr; gap:28px; }
     .research p { font-size:14px; color:var(--muted); margin:0 0 18px; }
+    .research > :last-child { margin-bottom:0; }
     .research p strong { color:var(--ink); }
     .teach { counter-reset:turn; list-style:none; padding:0; margin:0 0 20px; }
     .teach li { counter-increment:turn; position:relative; padding-left:34px; font-size:14px; color:var(--muted); margin-bottom:11px; }
@@ -236,14 +233,11 @@
       h1 { letter-spacing:-2px; }
 
       .game-head { grid-template-columns:minmax(0,1fr); grid-template-areas:"copy"; position:relative; }
-      .trip-grid .game-head { grid-template-columns:minmax(0,1fr); }
-      .trip-grid .game-title { display:block; padding-right:52px; }
-      .trip-grid h3 { padding-right:0; }
-      .trip-grid .score { display:inline-flex; align-items:baseline; gap:8px; margin-top:7px; }
-      .trip-grid .score span { margin-top:0; }
       .game-head .cover { position:absolute; top:12px; right:12px; width:44px; height:54px; min-height:0; padding:0; border:0; background:none; }
       .cover img { height:54px; }
-      .game-title { padding-right:52px; }
+      .game-title { display:block; padding-right:52px; }
+      .game-title .score { display:inline-flex; align-items:baseline; gap:8px; margin-top:7px; }
+      .game-title .score span { margin-top:0; }
       .game-head .cover:has(.image-failure) { display:none; }
       .game-head:has(.cover .image-failure) .game-title { padding-right:0; }
       .table-gallery { padding:10px; }
@@ -322,16 +316,50 @@
   <header class="topbar">
     <div class="wrap">
       <a class="brand" href="#top">PAX Unplugged 2026</a>
-      <nav aria-label="Page navigation"><a href="#day-two-title">Spotted Day 2</a><a href="#day-one-title">Spotted Day 1</a><a href="#floor-map">Map</a><a href="#shortlist">First Look</a><a href="#booths">Booths</a><a href="#library">Library</a><a href="#schedule">Schedule</a></nav>
+      <nav aria-label="Page navigation"><a href="#day-three-title">Spotted Day 3</a><a href="#day-two-title">Spotted Day 2</a><a href="#day-one-title">Spotted Day 1</a><a href="#floor-map">Map</a><a href="#shortlist">First Look</a><a href="#booths">Booths</a><a href="#library">Library</a><a href="#schedule">Schedule</a></nav>
     </div>
   </header>
   <main id="top" class="wrap">
     <section id="trip-update" aria-labelledby="trip-title">
-      <div class="eyebrow">Day 2 complete &middot; unpublished draft &middot; Sunday, December 6</div>
+      <div class="eyebrow">Day 3 complete &middot; unpublished draft &middot; Sunday, December 6</div>
       <h2 id="trip-title">More good tables for two</h2>
       <p class="small muted">Schedule cutoff: December 6, 12:22 AM EST. Prices: December 5 snapshot. BGG scores are public averages, not our ratings.</p>
       <noscript><p class="small muted">Enable JavaScript for checkoffs on the original cards below.</p></noscript>
       <p class="small muted" id="card-legend">Fit for us first; BGG breaks ties (25+ ratings before tiny samples). <strong>Light</strong>: quick rules. <strong>Heavy</strong>: substantial teach.</p>
+
+      <h3 class="substop" id="day-three-title">Spotted Day 3</h3>
+      <div class="trip-research" id="day-three-research" aria-labelledby="day-three-title">
+        <article class="game" id="red-dog-junction">
+          <div class="game-head">
+            <div class="cover"><img loading="lazy" src="https://cf.geekdo-images.com/c3w6ceNLWyJmYfZt45OlXA__itemrep/img/NjdRsaV9YYy6FG6O8XQ7MDw28d0=/fit-in/246x300/filters:strip_icc()/pic8699564.png" alt="Red Dog Junction box art" width="180" height="230"></div>
+            <div class="game-copy">
+              <div class="game-title"><h3><a href="https://waterworks.studio/red-dog-junction">Red Dog Junction</a></h3><a class="score" href="https://boardgamegeek.com/boardgame/439093/red-dog-junction" title="BGG community average"><b>7.12</b><span>74 ratings</span></a></div>
+              <div class="meta"><span class="pill">1&ndash;5 players</span><span class="pill">30&ndash;60 min</span><a class="pill" href="https://boardgamegeek.com/boardgame/439093/red-dog-junction">BGG</a><a class="pill" href="https://waterworks.studio/red-dog-junction">Teach &amp; setup</a><a class="pill" href="https://boardgamegeek.com/filepage/296884/official-rules-english-draft">&#128196; Draft rulebook</a></div>
+              <p class="pitch">Take two actions to fly, mine, trade or hire crew. Cargo fills your freighter; crew strengthens your actions, and market dice make the next delivery worth reconsidering.</p>
+              <p class="like"><strong>Feels like:</strong> shared-market engine building with physical cargo to haul. The better two-player lead here; test whether changing a trade rate disrupts the other captain's plan.</p>
+            </div>
+          </div>
+          <div class="table-gallery">
+            <figure class="table-photo"><a href="https://waterworks.studio/red-dog-junction"><img loading="lazy" src="https://pzgpvwxqhsfxogttkcjj.supabase.co/storage/v1/object/public/site-media/14d03607c08b.jpg" alt="Red Dog Junction freighters, commodity outposts and trading dice arranged on a table"></a><figcaption>Outposts, cargo and the Junction &middot; Waterworks Games</figcaption></figure>
+          </div>
+          <details class="dossier"><summary>Grow the crew, or bank the haul?</summary><div class="research"><p>Miners collect more cubes, Agents improve trading, and Cowboys increase capacity. Buy crew from six face-up cards; officers add lasting asymmetric powers, while boosts provide one-shot tricks.</p><p>Your dock's dice set exchange rates, and Agents can adjust a six-sided die before trading. Bank gold at home to protect it; when the bank empties, everyone gets two more turns. Gold, crew, officers and Super Deals all score.</p></div></details>
+        </article>
+        <article class="game" id="sobakistan">
+          <div class="game-head">
+            <div class="cover"><img loading="lazy" src="https://cf.geekdo-images.com/dnk_gAgDkoasoFWp4Z9kKg__itemrep/img/UdwD_xBSkgOD5KA1v63lz6y10f8=/fit-in/246x300/filters:strip_icc()/pic9665315.jpg" alt="Sobakistan Land of Dogs box art" width="180" height="230"></div>
+            <div class="game-copy">
+              <div class="game-title"><h3><a href="https://hobbyworldint.com/portfolio-item/sobakistan-land-of-dogs/">Sobakistan: Land of Dogs</a></h3><a class="score" href="https://boardgamegeek.com/boardgame/462391/sobakistan-land-of-dogs" title="BGG community average"><b>7.06</b><span>33 ratings</span></a></div>
+              <div class="meta"><span class="pill">3&ndash;6 players</span><span class="pill">30&ndash;45 min</span><span class="pill caution">Needs a third player</span><a class="pill" href="https://boardgamegeek.com/boardgame/462391/sobakistan-land-of-dogs">BGG</a><a class="pill" href="https://hobbyworldint.com/wp-content/uploads/2026/06/Sobakistan-EN_rules.pdf">&#128196; Rulebook</a></div>
+              <p class="pitch">A Liaison uses association cards to guide hidden Wolves to a drop-off and escape station. The Bloodhound hears the same clues and tries to intercept them.</p>
+              <p class="like"><strong>Feels like:</strong> <b>Codenames</b> clues inside a hidden-movement chase. A strong actionable-clue fit, but not a duet: save it for three or more.</p>
+            </div>
+          </div>
+          <div class="table-gallery">
+            <figure class="table-photo"><a href="https://boardgamegeek.com/image/9688473/sobakistan-land-of-dogs"><img loading="lazy" src="https://cf.geekdo-images.com/cNQ3v5ZWFOddMhyrrzz_ZQ__large/img/_oGu6GAY1xfjdziYrdN865zq-8E=/fit-in/1024x1024/filters:no_upscale():strip_icc()/pic9688473.jpg" alt="Sobakistan metro map with association cards, hidden route logs and Bloodhound pieces"></a><figcaption>Clues above, secret routes below &middot; LifestyleLTD / BGG</figcaption></figure>
+          </div>
+          <details class="dossier"><summary>A useful clue is also a police lead</summary><div class="research"><p>Only the Liaison knows the start, drop-off and extraction stations. They play up to two hint cards, optionally negated with scarce &ldquo;Not&rdquo; cards. Wolves interpret the associations and secretly record moves to adjacent stations.</p><p>The Bloodhound searches using squads, cordons and special actions. Discussion is allowed without direct instructions, but the opponent hears it all. Deliver evidence and escape for tokens; arrests and wrong destinations reward the Bloodhound.</p></div></details>
+        </article>
+      </div>
 
       <h3 class="substop" id="day-two-title">Spotted Day 2</h3>
       <div class="trip-research" id="day-two-research" aria-labelledby="day-two-title">
@@ -481,7 +509,7 @@
       <div id="day-one-research" aria-labelledby="day-one-title">
       <p class="small muted">Booths: Expo Hall, Level 2. For library copies, ask <a href="#library">Hall E, block 14</a>; availability isn't confirmed.</p>
       <div class="trip-research">
-        <div class="trip-grid"><article class="game" id="moytura"><div class="game-head"><div class="cover"><img loading="lazy" src="https://cf.geekdo-images.com/gMJoHnVeAEb-RgnNg4b_Wg__small/img/xXF1dZr6m6RMWREgssyhrS61iPE=/fit-in/200x150/filters:strip_icc()/pic9089681.png" alt="Moytura box art" width="95" height="120"></div><div class="game-copy"><div class="game-title"><h3><a href="https://bitewinggames.com/moytura/">Moytura</a></h3><a class="score" href="https://boardgamegeek.com/boardgame/447252" title="BGG community average"><b>8.06</b><span>665 ratings</span></a></div><div class="meta"><span class="pill">1&ndash;2 players</span><span class="pill">45 min</span><a class="pill" href="https://unplugged.paxsite.com/philly/en-us/expo-hall/showroom.html?gtID=670699">Bitewing 3102 &middot; demos</a></div><p class="pitch">Fight for majorities while an automated third faction threatens to beat you both.</p><p class="like"><strong>For us:</strong> a duel with an enemy neither player can ignore.</p></div></div></article></div>
+        <article class="game" id="moytura"><div class="game-head"><div class="cover"><img loading="lazy" src="https://cf.geekdo-images.com/gMJoHnVeAEb-RgnNg4b_Wg__small/img/xXF1dZr6m6RMWREgssyhrS61iPE=/fit-in/200x150/filters:strip_icc()/pic9089681.png" alt="Moytura box art" width="95" height="120"></div><div class="game-copy"><div class="game-title"><h3><a href="https://bitewinggames.com/moytura/">Moytura</a></h3><a class="score" href="https://boardgamegeek.com/boardgame/447252" title="BGG community average"><b>8.06</b><span>665 ratings</span></a></div><div class="meta"><span class="pill">1&ndash;2 players</span><span class="pill">45 min</span><a class="pill" href="https://unplugged.paxsite.com/philly/en-us/expo-hall/showroom.html?gtID=670699">Bitewing 3102 &middot; demos</a></div><p class="pitch">Fight for majorities while an automated third faction threatens to beat you both.</p><p class="like"><strong>For us:</strong> a duel with an enemy neither player can ignore.</p></div></div></article>
         <article class="game" id="mantis-falls">
         <div class="game-head">
           <div class="cover"><img loading="lazy" src="https://cf.geekdo-images.com/hZ-AiLfLCNSUbeTE8AupWg__itemrep/img/VuK_PnzTGI9-K9QLPoBd0Y0jHU4=/fit-in/246x300/filters:strip_icc()/pic6746296.png" alt="Mantis Falls box art" width="180" height="230"></div>
@@ -547,7 +575,7 @@
         <div class="table-gallery"><figure class="table-photo"><a href="https://www.redravengames.com/six-sojourns/"><img loading="lazy" src="https://www.redravengames.com/wp-content/uploads/2026/03/IMG_2778-scaled.jpg" alt="Six Sojourns at the table"></a><figcaption>At the table &middot; Red Raven Games</figcaption></figure></div>
         <details class="dossier"><summary>Nine drafts, then count influence</summary><div class="research"><p>Each player drafts nine cards; effects move family members, build houses or add resources and scoring opportunities. A house contributes two influence. Groups move together, and renting an opponent's ship makes a useful route available at a price.</p><p>Controlled land and sea spaces, resources and card bonuses all matter at scoring. Start with the first sojourn; the later modules add variety without a campaign commitment.</p></div></details>
       </article>
-        <div class="trip-grid"><article class="game" id="frozen-passage"><div class="game-head"><div class="cover"><img loading="lazy" src="https://oinkgames.com/images/flatview/the-frozen-passage_en_front.webp" alt="The Frozen Passage box art" width="95" height="120"></div><div class="game-copy"><div class="game-title"><h3><a href="https://oinkgames.com/en/games/analog/the-frozen-passage/">The Frozen Passage</a></h3><a class="score" href="https://boardgamegeek.com/boardgame/468616" title="BGG community average"><b>6.70</b><span>113 ratings</span></a></div><div class="meta"><span class="pill good complexity" title="Publisher explains one route-placement goal, fixed 15-space pyramid and six item effects; simple rules with a demanding communication puzzle. BGG complexity: 1.67/5.">Light</span><span class="pill">1&ndash;4 players</span><span class="pill">20 min</span><a class="pill" href="https://oinkgames.com/en/news/xXQ8fWt3JPJAheYmuUPexi/">Oink 3233 &middot; sales</a></div><p class="pitch">Build a 15-card route together without freely sharing your hands.</p><p class="like"><strong>For us:</strong> a short co-op inference puzzle, not another trick-taking deck.</p></div></div></article></div>
+        <article class="game" id="frozen-passage"><div class="game-head"><div class="cover"><img loading="lazy" src="https://oinkgames.com/images/flatview/the-frozen-passage_en_front.webp" alt="The Frozen Passage box art" width="95" height="120"></div><div class="game-copy"><div class="game-title"><h3><a href="https://oinkgames.com/en/games/analog/the-frozen-passage/">The Frozen Passage</a></h3><a class="score" href="https://boardgamegeek.com/boardgame/468616" title="BGG community average"><b>6.70</b><span>113 ratings</span></a></div><div class="meta"><span class="pill good complexity" title="Publisher explains one route-placement goal, fixed 15-space pyramid and six item effects; simple rules with a demanding communication puzzle. BGG complexity: 1.67/5.">Light</span><span class="pill">1&ndash;4 players</span><span class="pill">20 min</span><a class="pill" href="https://oinkgames.com/en/news/xXQ8fWt3JPJAheYmuUPexi/">Oink 3233 &middot; sales</a></div><p class="pitch">Build a 15-card route together without freely sharing your hands.</p><p class="like"><strong>For us:</strong> a short co-op inference puzzle, not another trick-taking deck.</p></div></div></article>
         <article class="game" id="root-homeland">
         <div class="game-head">
           <div class="cover"><img loading="lazy" src="https://cf.geekdo-images.com/ELtNKMyhLXGpJ4Pbf4Wvog__itemrep/img/R3bCwzeYG2ZZeEhtaDAqK3hi6Q0=/fit-in/246x300/filters:strip_icc()/pic8491989.png" alt="Root The Homeland Expansion box art" width="180" height="230"></div>
@@ -605,7 +633,7 @@
         </div>
         <details class="dossier"><summary>Everyone acts; the chooser gets the bonus</summary><div class="research"><p>The active player selects one of seven actions, then everyone resolves it simultaneously. Advertising, developments, itinerary additions, upgrades and sending guests build your cruise business.</p><p>The active player always gets a bonus; station rotation changes how strong it is, not who receives it. Time the choice around both your own plans and the action your rival most wants.</p><p class="small muted">Standalone Galactic Cruise-family game; not an expansion.</p></div></details>
       </article>
-        <div class="trip-grid"><article class="game" id="botany-floral-dragons"><div class="game-head"><div class="cover"><img loading="lazy" src="https://cf.geekdo-images.com/mTZi66U-w-4EadUXP8QOtQ__small/img/D-ShPg_AEoV8DXK5Lc9mCgalpuc=/fit-in/200x150/filters:strip_icc()/pic9365189.png" alt="Botany Floral Dragons box art" width="95" height="120"></div><div class="game-copy"><div class="game-title"><h3><a href="https://boardgamegeek.com/boardgame/461698/botany-floral-dragons">Botany: Floral Dragons</a></h3><a class="score" href="https://boardgamegeek.com/boardgame/461698" title="BGG community average"><b>7.22</b><span>48 ratings</span></a></div><div class="meta"><span class="pill">1&ndash;5 players</span><span class="pill">45&ndash;90 min</span><a class="pill" href="https://duxsomnium.com/">Dux Somnium &middot; ask Expo info</a></div><p class="pitch">Fund expeditions, collect dragons and bring them home to your garden.</p><p class="like"><strong>For us:</strong> charming collecting; try a travel-and-return cycle before committing.</p></div></div></article></div>
+        <article class="game" id="botany-floral-dragons"><div class="game-head"><div class="cover"><img loading="lazy" src="https://cf.geekdo-images.com/mTZi66U-w-4EadUXP8QOtQ__small/img/D-ShPg_AEoV8DXK5Lc9mCgalpuc=/fit-in/200x150/filters:strip_icc()/pic9365189.png" alt="Botany Floral Dragons box art" width="95" height="120"></div><div class="game-copy"><div class="game-title"><h3><a href="https://boardgamegeek.com/boardgame/461698/botany-floral-dragons">Botany: Floral Dragons</a></h3><a class="score" href="https://boardgamegeek.com/boardgame/461698" title="BGG community average"><b>7.22</b><span>48 ratings</span></a></div><div class="meta"><span class="pill">1&ndash;5 players</span><span class="pill">45&ndash;90 min</span><a class="pill" href="https://duxsomnium.com/">Dux Somnium &middot; ask Expo info</a></div><p class="pitch">Fund expeditions, collect dragons and bring them home to your garden.</p><p class="like"><strong>For us:</strong> charming collecting; try a travel-and-return cycle before committing.</p></div></div></article>
         <article class="game" id="minikin-city">
         <div class="game-head">
           <div class="cover"><img loading="lazy" src="https://cf.geekdo-images.com/GSKRVWnk0rkwVWOUkS_wVQ__itemrep/img/0a5GIio4eER98u7VCd3czGQcUOE=/fit-in/246x300/filters:strip_icc()/pic9249977.png" alt="Minikin City box art" width="180" height="230"></div>
@@ -663,7 +691,7 @@
         </div>
         <details class="dossier"><summary>The right habitat, at the right time</summary><div class="research"><p>The shared display offers three rows of habitats. Stronger spirit sets claim more valuable cards, but day and night must alternate in your personal habitat line; a face-down card takes the opposite of the preceding card.</p><p>Reaching 15 balance points triggers the final round. Bank a smaller compatible habitat now, or wait for a stronger set and risk losing the one you wanted.</p></div></details>
       </article>
-        <div class="trip-grid"><article class="game" id="black-mold"><div class="game-head"><div class="cover"><img loading="lazy" src="https://cf.geekdo-images.com/CswGZVPGmW5OHHnjmqsFUw__small/img/xjYtZYxn_xI40hL-SWQSrs7qQfM=/fit-in/200x150/filters:strip_icc()/pic7116445.png" alt="Black Mold box art" width="95" height="120"></div><div class="game-copy"><div class="game-title"><h3><a href="https://boardgamegeek.com/boardgame/371698/black-mold">Black Mold</a></h3><a class="score" href="https://boardgamegeek.com/boardgame/371698" title="BGG community average"><b>6.72</b><span>94 ratings</span></a></div><div class="meta"><span class="pill">2&ndash;5 players</span><span class="pill">60&ndash;120 min</span><a class="pill" href="https://unplugged.paxsite.com/philly/en-us/expo-hall/showroom.html?gtID=670610">Terrible Games 3657</a></div><p class="pitch">Escape a fungal prison as fragile cooperation gives way to self-preservation.</p><p class="like"><strong>For us:</strong> delicious mistrust. Ask for an accessible alternative to the breath timer.</p></div></div></article></div>
+        <article class="game" id="black-mold"><div class="game-head"><div class="cover"><img loading="lazy" src="https://cf.geekdo-images.com/CswGZVPGmW5OHHnjmqsFUw__small/img/xjYtZYxn_xI40hL-SWQSrs7qQfM=/fit-in/200x150/filters:strip_icc()/pic7116445.png" alt="Black Mold box art" width="95" height="120"></div><div class="game-copy"><div class="game-title"><h3><a href="https://boardgamegeek.com/boardgame/371698/black-mold">Black Mold</a></h3><a class="score" href="https://boardgamegeek.com/boardgame/371698" title="BGG community average"><b>6.72</b><span>94 ratings</span></a></div><div class="meta"><span class="pill">2&ndash;5 players</span><span class="pill">60&ndash;120 min</span><a class="pill" href="https://unplugged.paxsite.com/philly/en-us/expo-hall/showroom.html?gtID=670610">Terrible Games 3657</a></div><p class="pitch">Escape a fungal prison as fragile cooperation gives way to self-preservation.</p><p class="like"><strong>For us:</strong> delicious mistrust. Ask for an accessible alternative to the breath timer.</p></div></div></article>
         <article class="game" id="valka">
         <div class="game-head">
           <div class="cover"><img loading="lazy" src="https://cf.geekdo-images.com/BzlujJ4VZq3P4Byxn0SdNA__itemrep/img/BRl-yLnOkTq-8hl_OW-IjX4YVL4=/fit-in/246x300/filters:strip_icc()/pic7869242.jpg" alt="Valka box art" width="180" height="230"></div>
@@ -739,7 +767,7 @@
         </div>
         <details class="dossier"><summary>The base-game hook, and the expansion test</summary><div class="research"><p>In <b>Creature Caravan</b>, everyone builds and uses a creature tableau through simultaneous dice play, with a shared card market and a race across the map.</p><p><b>Sky Ruins</b> adds sky islands. At the preview, focus on how visiting them changes route choices and competition; the expansion needs to add something to that shared race, not just more cards.</p></div></details>
       </article>
-        <div class="trip-grid"><article class="game" id="for-want-of-a-nail"><div class="game-head"><div class="cover"><img loading="lazy" src="https://humblewood.com/cdn/shop/files/1763418051_0_250x.png?v=14245001008418188062" alt="Humblewood For Want of a Nail publisher artwork" width="95" height="120"></div><div class="game-copy"><div class="game-title"><h3><a href="https://humblewood.com/pages/humblewood-for-want-of-a-nail">Humblewood: For Want of a Nail</a></h3><div class="score" title="Graphic novel, not a standalone game"><b>&mdash;</b><span>Not applicable</span></div></div><div class="meta"><span class="pill">Graphic novel + 5e extras</span><a class="pill" href="https://unplugged.paxsite.com/philly/en-us/expo-hall/showroom.html?gtID=670578">Hit Point Press 3401</a></div><p class="pitch">Woodland adventure by Gail Simone and Sarah Webb, with characters and hooks for the table.</p><p class="like"><strong>For RPG play:</strong> <a href="https://sonofoak.com/pages/legend-in-the-mist">Legend in the Mist</a> is a separate rustic-fantasy game using descriptive tags.</p></div></div></article></div>
+        <article class="game" id="for-want-of-a-nail"><div class="game-head"><div class="cover"><img loading="lazy" src="https://humblewood.com/cdn/shop/files/1763418051_0_250x.png?v=14245001008418188062" alt="Humblewood For Want of a Nail publisher artwork" width="95" height="120"></div><div class="game-copy"><div class="game-title"><h3><a href="https://humblewood.com/pages/humblewood-for-want-of-a-nail">Humblewood: For Want of a Nail</a></h3><div class="score" title="Graphic novel, not a standalone game"><b>&mdash;</b><span>Not applicable</span></div></div><div class="meta"><span class="pill">Graphic novel + 5e extras</span><a class="pill" href="https://unplugged.paxsite.com/philly/en-us/expo-hall/showroom.html?gtID=670578">Hit Point Press 3401</a></div><p class="pitch">Woodland adventure by Gail Simone and Sarah Webb, with characters and hooks for the table.</p><p class="like"><strong>For RPG play:</strong> <a href="https://sonofoak.com/pages/legend-in-the-mist">Legend in the Mist</a> is a separate rustic-fantasy game using descriptive tags.</p></div></div></article>
       </div>
       </div>
 
@@ -1301,7 +1329,7 @@
         <tr data-entry-id="13292265"><td style="width:50px;padding:7px 4px;vertical-align:middle;text-align:center"><img src="https://cf.geekdo-images.com/tVGjtjrZJRX-cOn5lW4StA__micro/img/DekiojaEb0Hxt8-6V3PuBfSmhWo=/fit-in/64x64/filters:strip_icc()/pic9892744.png" alt="" loading="lazy" decoding="async" width="64" height="50" style="display:block;margin:auto;width:auto;height:auto;max-width:42px;max-height:46px"></td><td style="padding:7px 5px;width:27%;vertical-align:middle;overflow-wrap:anywhere"><a href="https://boardgamegeek.com/boardgame/482645/rough-roads"><strong>Rough Roads</strong></a><br><small>2–4 players</small></td><td class="number">7.00<br><small>1 votes</small></td><td class="number">60&ndash;75 min</td><td style="padding:7px 8px;vertical-align:middle">Roads to busy towns earn tolls but wear faster. A promising longer game if another builder can upend your four programmed actions; ask to see how much you can salvage afterward.</td></tr>
         <tr data-entry-id="13300145"><td style="width:50px;padding:7px 4px;vertical-align:middle;text-align:center"><img src="https://img.gamemarket.jp/20261015_131449_SLASH_%E3%83%8F%E3%82%99%E3%83%8A%E3%83%BC_1400x685_A.png" alt="" loading="lazy" decoding="async" width="1401" height="686" style="display:block;margin:auto;width:auto;height:auto;max-width:42px;max-height:46px"></td><td style="padding:7px 5px;width:27%;vertical-align:middle;overflow-wrap:anywhere"><a href="https://gamemarket.jp/game/189922"><strong>/SLASH</strong></a><br><small>3–5 players</small></td><td class="number">No BGG entry</td><td class="number">Up to 20 min</td><td style="padding:7px 8px;vertical-align:middle">A disguised set lets unlike ranks play as a match. That’s a fresh hand puzzle for a Scout group, but the publisher lists three to five; Hyakuju Parade can be sampled at two.</td></tr>
         <tr data-entry-id="13273751"><td style="width:50px;padding:7px 4px;vertical-align:middle;text-align:center"><img src="https://cf.geekdo-images.com/JOAZiJiHdk3qXsxgEnXfMA__micro/img/i3uclg4MXLKyocGlcjpM0nJ9lyg=/fit-in/64x64/filters:strip_icc()/pic8366851.png" alt="" loading="lazy" decoding="async" width="45" height="64" style="display:block;margin:auto;width:auto;height:auto;max-width:42px;max-height:46px"></td><td style="padding:7px 5px;width:27%;vertical-align:middle;overflow-wrap:anywhere"><a href="https://boardgamegeek.com/boardgame/394094/snow-planner"><strong>Snow Planner</strong></a><br><small>1–4 players</small></td><td class="number">7.59<br><small>248 votes</small></td><td class="number">60&ndash;120 min</td><td style="padding:7px 8px;vertical-align:middle">Dice can represent employees while returning guests keep the inn earning. Save the long teach for a table where taking a particular die matters to both managers, not just to your own hotel.</td></tr>
-        <tr data-entry-id="13273753"><td style="width:50px;padding:7px 4px;vertical-align:middle;text-align:center"><img src="https://cf.geekdo-images.com/dnk_gAgDkoasoFWp4Z9kKg__micro/img/kgHs1l_bJfFB8vxe5Ce_pnytBBM=/fit-in/64x64/filters:strip_icc()/pic9665315.jpg" alt="" loading="lazy" decoding="async" width="64" height="64" style="display:block;margin:auto;width:auto;height:auto;max-width:42px;max-height:46px"></td><td style="padding:7px 5px;width:27%;vertical-align:middle;overflow-wrap:anywhere"><a href="https://boardgamegeek.com/boardgame/462391/sobakistan-land-of-dogs"><strong>Sobakistan: Land of Dogs</strong></a><br><small>3–6 players</small></td><td class="number">7.08<br><small>32 votes</small></td><td class="number">30&ndash;45 min</td><td style="padding:7px 8px;vertical-align:middle">A liaison has to guide the wolves without tipping off the bloodhound. This is the kind of actionable clue Chris likes, but the chase needs at least three distinct players.</td></tr>
+        <tr data-entry-id="13273753"><td style="width:50px;padding:7px 4px;vertical-align:middle;text-align:center"><img src="https://cf.geekdo-images.com/dnk_gAgDkoasoFWp4Z9kKg__micro/img/kgHs1l_bJfFB8vxe5Ce_pnytBBM=/fit-in/64x64/filters:strip_icc()/pic9665315.jpg" alt="" loading="lazy" decoding="async" width="64" height="64" style="display:block;margin:auto;width:auto;height:auto;max-width:42px;max-height:46px"></td><td style="padding:7px 5px;width:27%;vertical-align:middle;overflow-wrap:anywhere"><a href="#sobakistan"><strong>Sobakistan: Land of Dogs</strong></a><br><small>3–6 players</small></td><td class="number">7.06<br><small>33 votes</small></td><td class="number">30&ndash;45 min</td><td style="padding:7px 8px;vertical-align:middle">A liaison has to guide the wolves without tipping off the bloodhound. This is the kind of actionable clue Chris likes, but the chase needs at least three distinct players.</td></tr>
         <tr data-entry-id="13273754"><td style="width:50px;padding:7px 4px;vertical-align:middle;text-align:center"><img src="https://cf.geekdo-images.com/mV7v0IxTfKnsuonP4ToKAQ__micro/img/EW_LgS8pNpxdNRkkuj8HMSkmYZU=/fit-in/64x64/filters:strip_icc()/pic9538619.png" alt="" loading="lazy" decoding="async" width="64" height="64" style="display:block;margin:auto;width:auto;height:auto;max-width:42px;max-height:46px"></td><td style="padding:7px 5px;width:27%;vertical-align:middle;overflow-wrap:anywhere"><a href="https://boardgamegeek.com/boardgame/468949/spooky-bar"><strong>Spooky Bar</strong></a><br><small>2–4 players</small></td><td class="number">6.88<br><small>35 votes</small></td><td class="number">15&ndash;20 min</td><td style="padding:7px 8px;vertical-align:middle">The pair of actions you choose resolves against everyone else’s pair. A quick alternative to Bluffit if the guests and haunt level let you predict one choice rather than simply hope for a match.</td></tr>
         <tr data-entry-id="13273755"><td style="width:50px;padding:7px 4px;vertical-align:middle;text-align:center"><img src="https://cf.geekdo-images.com/6WGJ5cZdRxqTsFP_YX_uXA__micro/img/rimXaAMeNUNPzMucsn5g1wiPlFw=/fit-in/64x64/filters:strip_icc()/pic9783296.png" alt="" loading="lazy" decoding="async" width="45" height="64" style="display:block;margin:auto;width:auto;height:auto;max-width:42px;max-height:46px"></td><td style="padding:7px 5px;width:27%;vertical-align:middle;overflow-wrap:anywhere"><a href="https://boardgamegeek.com/boardgame/478341/spy-team"><strong>Spy Team</strong></a><br><small>4 players</small></td><td class="number">7.83<br><small>32 votes</small></td><td class="number">30 min</td><td style="padding:7px 8px;vertical-align:middle">Visible card colors and a hand playable only from its ends make partner signals interesting. Missions earn the tricks a purpose, but exactly four spies are required.</td></tr>
         <tr data-entry-id="13273756"><td style="width:50px;padding:7px 4px;vertical-align:middle;text-align:center"><img src="https://cf.geekdo-images.com/nSL3_vwKnU9rwjH8SDz9TQ__micro/img/0e6r2kmkroSM5BsOtUjkQJH56iQ=/fit-in/64x64/filters:strip_icc()/pic9219071.jpg" alt="" loading="lazy" decoding="async" width="43" height="64" style="display:block;margin:auto;width:auto;height:auto;max-width:42px;max-height:46px"></td><td style="padding:7px 5px;width:27%;vertical-align:middle;overflow-wrap:anywhere"><a href="https://boardgamegeek.com/boardgame/454696/spyworld"><strong>Spyworld</strong></a><br><small>2+ players</small></td><td class="number">6.72<br><small>144 votes</small></td><td class="number">30 min</td><td style="padding:7px 8px;vertical-align:middle">Building traps costs resources your own infiltrator could use. Try a room crossing before a full game: does its designer still have an interesting job once the opponent enters the lair?</td></tr>
@@ -1444,7 +1472,7 @@
     <p id="photo-credit"><a id="photo-source">Original on BGG</a></p>
   </dialog>
   <script>
-    const playedNames = new Set(['Mind Sweeper', 'Drops of Evil', 'Orcs up!', 'Fadenfroh', 'Snowp', 'Spooky Bar', 'A Familiar Find', 'Nine Tiles', 'Matchbox', 'Yotei', "That's Fishy", 'Druids of Edora']);
+    const playedNames = new Set(['Mind Sweeper', 'Drops of Evil', 'Orcs up!', 'Fadenfroh', 'Snowp', 'Spooky Bar', 'A Familiar Find', 'Nine Tiles', 'Matchbox', 'Yotei', "That's Fishy", 'Druids of Edora', 'The Glasgow Train Robbery']);
     document.querySelectorAll('#shortlist > .game').forEach(game => {
       const name = game.querySelector('h3').textContent.trim();
       if (!playedNames.has(name)) return;
