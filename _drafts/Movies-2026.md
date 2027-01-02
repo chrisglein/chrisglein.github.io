@@ -4,12 +4,8 @@ title: "Movies in 2026"
 tags: movies 2026 year-in-review
 series: 2026 Year In Review
 ---
-Horror gave me plenty to talk about this year. Some of these movies were creepy in ways I enjoyed. One was so uncomfortable that I have a hard time recommending it, even while admiring how well it was made. But there was also Ryan Gosling making friends with a rock creature, so it wasn't all anxiety.
-
-These are movies I watched in 2026, not necessarily movies released this year.
+These are the movies I watched in 2026 that I most want to talk about. This is my fourth time doing this sort of annual review, so my notetaking across the year has gotten better to match. Apparently, I watched 46 new (to me) movies this year. But there are just a few I want to highlight.
 <!--more-->
-
-<!-- Before publication: confirm the final selection. Viewing history below is confirmed; The Babadook's rental provider was not specified. -->
 
 ## [A Complete Unknown](https://www.imdb.com/title/tt11563598/)
 

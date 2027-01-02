@@ -4,17 +4,17 @@ title: "Television in 2026"
 tags: television 2026 year-in-review
 series: 2026 Year In Review
 ---
-Several of the shows I enjoyed this year found something interesting by shrinking the scale. A knight and his squire. A struggling actor. Old friends watching each other's midlife crises unfold. Even the bigger science-fiction worlds were more compelling when they found a personal way into their ideas.
+Knowing if a show is going to be worth your time is a bit of a gamble, as it's not always clear based on the first episode if it'll converge. And "it gets good in season 3" is a terrible recommendation. So hopefully my notes help you know what you might want to pursue yourself.
 
-As always, these are shows I watched in 2026, not necessarily shows released in 2026.
+These are the shows I watched in 2026 that I think are worth noticing.
+
 <!--more-->
-
-<!-- Before publication: confirm the final selection and seasons covered. Viewing services below are confirmed. -->
+-->
 
 ## [The Four Seasons](https://www.imdb.com/title/tt30826447/)
 
 [![The Four Seasons](/media/posts/2026-review/four-seasons.jpg)](https://www.imdb.com/title/tt30826447/)
-I love when shows have a complete arc, and this one does, in four very structured two-parters. More shows should focus on older people. This one explores a midlife crisis with excellent performances. Other than some definite wealth privilege, it's a human, relatable story.
+I love when shows have a complete arc, and this one does, in four very structured two-parters. More shows should focus on the challenges of people later in life (we have enough stories of teenagers and twenty-somethings saving the world). This one explores a midlife crisis with excellent performances. Other than some definite wealth privilege, it's a human, relatable story.
 
 <p class="playLine"><span class="playIcon netflix"></span>Watched on <a href="https://www.netflix.com/title/81750702">Netflix</a>.</p>
 
