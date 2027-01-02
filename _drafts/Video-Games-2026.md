@@ -4,12 +4,8 @@ title: "Video Games in 2026"
 tags: video-games 2026 year-in-review
 series: 2026 Year In Review
 ---
-This year I spent plenty of time exploring: alien worlds, tiny backyards, and the usual sprawling maps full of things I couldn't reach yet. Some games asked more of my patience than others. One mostly asked me to sit down and enjoy a farewell playlist.
-
-These are games I played in 2026, not necessarily games released this year. And once again, time spent playing with my daughter is a big part of what made one of these matter so much.
+After _Silksong_ last year I went on a walkabout in 2026 other metroidvanias. I also dusted off some older purchases that were sitting on my virtual "shelf of shame." And I spent more time with a couple games in early access state than I ever have before. After all that, here are my notes on games I played in 2026 (not necessarily released this year) that I think you should know about.
 <!--more-->
-
-<!-- Before publication: confirm final selections. All games listed were played on Xbox; the lines intentionally do not distinguish purchases from Game Pass access. -->
 
 ## MIO: Memories in Orbit
 
