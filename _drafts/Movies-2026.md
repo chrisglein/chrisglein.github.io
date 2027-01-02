@@ -32,7 +32,7 @@ It was an entertaining romp in a world where everything's trying to kill you. An
 [![Undertone](/media/posts/2026-review/undertone.jpg)](https://www.imdb.com/title/tt35892608/)
 As a creepy movie in the horror genre, not much actually happens in this. It's all atmosphere. I saw it in the theater and I'm really glad for that, because it's all in the audio. It's essentially the story of a true-crime podcaster creeping themselves out. Essential to that is the intimacy of having headphones on, blocking everything out in the wee hours of the night while some freaky stuff is going on. Also, one of many films I watched this year that can be summarized as "insomnia is bad, get some sleep y'all."
 
-<p class="playLine">Watched in the theater.</p>
+<p class="playLine"><span class="playIcon hbo"></span>Watched in the theater. Now streaming on <a href="https://www.hbomax.com/movie/27b5b341-5786-4f7a-968c-ea18914eb637">HBO Max</a>.</p>
 
 ## [Project Hail Mary](https://www.imdb.com/title/tt12042730/)
 
