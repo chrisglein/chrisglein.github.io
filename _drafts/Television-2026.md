@@ -9,7 +9,6 @@ Knowing if a show is going to be worth your time is a bit of a gamble, as it's n
 These are the shows I watched in 2026 that I think are worth noticing.
 
 <!--more-->
--->
 
 ## [The Four Seasons](https://www.imdb.com/title/tt30826447/)
 
